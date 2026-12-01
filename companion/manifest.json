@@ -6,8 +6,8 @@
   "description": "Displays a live analog clock on a Stream Deck button.",
   "version": "0.0.0",
   "license": "MIT",
-  "repository": "git+https://github.com/hopmedic/companion-module-analogclock.git",
-  "bugs": "https://github.com/hopmedic/companion-module-analogclock/issues",
+  "repository": "git+https://github.com/Rich-Hopkins/companion-module-analogclock.git",
+  "bugs": "https://github.com/Rich-Hopkins/companion-module-analogclock/issues",
   "maintainers": [
     {
       "name": "Rich Hopkins",

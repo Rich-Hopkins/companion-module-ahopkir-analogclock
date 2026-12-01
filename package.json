@@ -7,10 +7,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hopmedic/companion-module-analogclock.git"
+    "url": "git+https://github.com/Rich-Hopkins/companion-module-analogclock.git"
   },
   "bugs": {
-    "url": "https://github.com/hopmedic/companion-module-analogclock/issues"
+    "url": "https://github.com/Rich-Hopkins/companion-module-analogclock/issues"
   },
   "scripts": {
     "package": "companion-module-build"
