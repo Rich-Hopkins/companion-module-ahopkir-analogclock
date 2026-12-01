@@ -13,12 +13,12 @@ Draws a live analog clock on a Stream Deck button.
 
 | Field | Description |
 | --- | --- |
-| Background Color | Colour behind the clock face |
-| Hour & Minute Hand Color | Shared colour for the hour and minute hands |
-| Second Hand Color | Colour of the second hand |
-| Tick Color | Colour of the twelve hour ticks |
+| Background Color | Color behind the clock face |
+| Hour & Minute Hand Color | Shared color for the hour and minute hands |
+| Second Hand Color | Color of the second hand |
+| Tick Color | Color of the twelve hour ticks |
 
-Every colour field supports alpha, so you can let the button background show
+Every color field supports alpha, so you can let the button background show
 through the clock face.
 
 ## Notes

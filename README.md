@@ -9,7 +9,7 @@ A [Bitfocus Companion](https://bitfocus.io/companion) connection module that dra
 - Live analog clock, redrawn once per second
 - Fills the whole button face, with a 2px margin
 - Round hub and a second hand with a counterweight tail
-- Configurable background, hour/minute hand, second hand, and tick colours
+- Configurable background, hour/minute hand, second hand, and tick colors
 
 ## Setup
 
@@ -21,10 +21,10 @@ A [Bitfocus Companion](https://bitfocus.io/companion) connection module that dra
 
 | Field | Description |
 | --- | --- |
-| Background Color | Colour behind the clock face |
-| Hour & Minute Hand Color | Shared colour for the hour and minute hands |
-| Second Hand Color | Colour of the second hand |
-| Tick Color | Colour of the twelve hour ticks |
+| Background Color | Color behind the clock face |
+| Hour & Minute Hand Color | Shared color for the hour and minute hands |
+| Second Hand Color | Color of the second hand |
+| Tick Color | Color of the twelve hour ticks |
 
 All four fields support alpha, so the button background can show through.
 

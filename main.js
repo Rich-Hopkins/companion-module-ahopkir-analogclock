@@ -22,7 +22,7 @@ const DEFAULT_COLORS = {
 
 // Companion's colorpicker returns `ttrrggbb`, where `tt` is *transparency*
 // (0 = opaque), while Jimp's setPixelColor wants `rrggbbaa`. Convert on the way
-// in so a picked colour renders as the colour that was picked.
+// in so a picked color renders as the color that was picked.
 function fromCompanionColor(value) {
   const tt = (value >>> 24) & 0xff
   const r = (value >>> 16) & 0xff
@@ -120,7 +120,7 @@ async function renderClock(colors) {
   const hub = Math.max(PX, Math.round(radius * 0.09))
 
   // Second hands usually carry a short counterweight past the pivot, so draw
-  // this one from a tail on the opposite side of the centre out to the tip.
+  // this one from a tail on the opposite side of the center out to the tip.
   const secAngle = (seconds * 6 - 90) * (Math.PI / 180)
   const secTail = radius * 0.16
   drawThickLine(image, size, size,
@@ -152,7 +152,7 @@ class AnalogClockInstance extends InstanceBase {
   }
 
   // Companion only seeds field defaults on an instance's first init, so an
-  // instance created before a colour field existed keeps undefined for it and
+  // instance created before a color field existed keeps undefined for it and
   // the settings page paints that as opaque black. Fill in anything missing.
   _backfillConfig(config) {
     const merged = { ...(config ?? {}) }
