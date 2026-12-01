@@ -1,0 +1,28 @@
+{
+  "name": "companion-module-analogclock",
+  "version": "1.1.0",
+  "description": "Analog clock display for Bitfocus Companion",
+  "main": "main.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hopmedic/companion-module-analogclock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hopmedic/companion-module-analogclock/issues"
+  },
+  "scripts": {
+    "package": "companion-module-build"
+  },
+  "engines": {
+    "node": "^18"
+  },
+  "dependencies": {
+    "@companion-module/base": "1.10.0",
+    "jimp": "^0.22.10"
+  },
+  "devDependencies": {
+    "@companion-module/tools": "2.0.0"
+  }
+}
