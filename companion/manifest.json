@@ -1,20 +1,20 @@
 {
   "$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
-  "id": "analogclock",
+  "id": "ahopkir-analogclock",
   "name": "Analog Clock",
   "shortname": "Analog Clock",
   "description": "Displays a live analog clock on a Stream Deck button.",
   "version": "0.0.0",
   "license": "MIT",
-  "repository": "git+https://github.com/Rich-Hopkins/companion-module-analogclock.git",
-  "bugs": "https://github.com/Rich-Hopkins/companion-module-analogclock/issues",
+  "repository": "git+https://github.com/Rich-Hopkins/companion-module-ahopkir-analogclock.git",
+  "bugs": "https://github.com/Rich-Hopkins/companion-module-ahopkir-analogclock/issues",
   "maintainers": [
     {
       "name": "Rich Hopkins",
       "email": "hopmedic@hotmail.com"
     }
   ],
-  "legacyIds": ["custom-analogclock"],
+  "legacyIds": ["custom-analogclock", "analogclock"],
   "runtime": {
     "type": "node18",
     "api": "nodejs-ipc",
