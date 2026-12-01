@@ -10,6 +10,7 @@ A [Bitfocus Companion](https://bitfocus.io/companion) connection module that dra
 - Fills the whole button face, with a 2px margin
 - Round hub and a second hand with a counterweight tail
 - Configurable background, hour/minute hand, second hand, and tick colors
+- Per-button time zone, so one connection can drive buttons in different zones
 
 ## Setup
 
@@ -19,6 +20,8 @@ A [Bitfocus Companion](https://bitfocus.io/companion) connection module that dra
 
 ## Configuration
 
+These settings apply to the whole connection:
+
 | Field | Description |
 | --- | --- |
 | Background Color | Color behind the clock face |
@@ -27,6 +30,16 @@ A [Bitfocus Companion](https://bitfocus.io/companion) connection module that dra
 | Tick Color | Color of the twelve hour ticks |
 
 All four fields support alpha, so the button background can show through.
+
+## Time Zone
+
+The time zone is set **per button**, not per connection. Edit the button, open
+the **Analog Clock** feedback, and pick a zone from the **Time Zone** dropdown.
+
+One connection can therefore drive several buttons showing different zones at
+once — local time on one key, a remote office on another. The dropdown lists
+every IANA zone plus UTC, defaults to your computer's zone, and accepts a typed
+zone name if yours is not listed.
 
 ## Notes
 
