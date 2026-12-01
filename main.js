@@ -61,6 +61,38 @@ function resolveColors(config) {
   }
 }
 
+// Time zones offered in the per-button dropdown. Intl.supportedValuesOf omits
+// UTC, so add it explicitly, and make sure the host zone is present too.
+const LOCAL_TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+const TIME_ZONES = [...new Set(['UTC', LOCAL_TIME_ZONE, ...Intl.supportedValuesOf('timeZone')])]
+const TIME_ZONE_CHOICES = TIME_ZONES.map((tz) => ({ id: tz, label: tz }))
+
+// Read the wall-clock time in a specific zone. Intl.DateTimeFormat is the only
+// way to do this without a dependency, and it handles DST correctly.
+function getTimeParts(date, timeZone) {
+  const local = () => ({
+    hours: date.getHours(),
+    minutes: date.getMinutes(),
+    seconds: date.getSeconds(),
+  })
+  if (!timeZone) return local()
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+      hour12: false,
+    }).formatToParts(date)
+    const get = (type) => Number(parts.find((p) => p.type === type)?.value ?? 0)
+    // hour12:false can report midnight as 24 in some locales.
+    return { hours: get('hour') % 24, minutes: get('minute'), seconds: get('second') }
+  } catch {
+    // Unknown zone: fall back to the host clock rather than failing to render.
+    return local()
+  }
+}
+
 function drawLine(image, width, height, x0, y0, x1, y1, color) {
   let dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1
   let dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1
@@ -83,7 +115,7 @@ function drawThickLine(image, width, height, x0, y0, x1, y1, color, thickness) {
   }
 }
 
-async function renderClock(colors) {
+async function renderClock(colors, timeZone) {
   const size = RENDER_SIZE
   const image = new Jimp(size, size, colors.background)
   const cx = size / 2
@@ -101,9 +133,8 @@ async function renderClock(colors) {
     drawThickLine(image, size, size, x1, y1, x2, y2, colors.ticks, 2 * PX)
   }
 
-  const hours = now.getHours() % 12
-  const minutes = now.getMinutes()
-  const seconds = now.getSeconds()
+  const { hours: rawHours, minutes, seconds } = getTimeParts(now, timeZone)
+  const hours = rawHours % 12
 
   const hourAngle = ((hours + minutes / 60) * 30 - 90) * (Math.PI / 180)
   drawThickLine(image, size, size, cx, cy,
@@ -223,10 +254,22 @@ class AnalogClockInstance extends InstanceBase {
         name: 'Analog Clock',
         description: 'Displays a live analog clock',
         type: 'advanced',
-        options: [],
-        callback: async () => {
+        options: [
+          {
+            type: 'dropdown',
+            id: 'timezone',
+            label: 'Time Zone',
+            default: LOCAL_TIME_ZONE,
+            choices: TIME_ZONE_CHOICES,
+            allowCustom: true,
+            tooltip:
+              'Time zone this button displays. Set per button, so two buttons can show different zones.',
+          },
+        ],
+        callback: async (feedback) => {
           try {
-            return { png64: await renderClock(resolveColors(this.config)) }
+            const timeZone = feedback?.options?.timezone
+            return { png64: await renderClock(resolveColors(this.config), timeZone) }
           } catch (e) {
             this.log('error', `Clock render error: ${e.message}`)
             return {}
@@ -244,7 +287,7 @@ class AnalogClockInstance extends InstanceBase {
         name: 'Analog Clock',
         style: { text: '', size: 'auto', color: 0xaaaaff, bgcolor: 0x000000, show_topbar: false },
         previewStyle: { text: '' },
-        feedbacks: [{ feedbackId: 'clock_display', options: {} }],
+        feedbacks: [{ feedbackId: 'clock_display', options: { timezone: LOCAL_TIME_ZONE } }],
         steps: [{ down: [], up: [] }],
       },
     })

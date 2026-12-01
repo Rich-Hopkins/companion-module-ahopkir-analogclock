@@ -11,6 +11,8 @@ Draws a live analog clock on a Stream Deck button.
 
 ## Configuration
 
+These settings apply to the whole connection:
+
 | Field | Description |
 | --- | --- |
 | Background Color | Color behind the clock face |
@@ -20,6 +22,16 @@ Draws a live analog clock on a Stream Deck button.
 
 Every color field supports alpha, so you can let the button background show
 through the clock face.
+
+## Time Zone
+
+The time zone is set **per button**, not per connection. Edit the button, open
+the **Analog Clock** feedback, and pick a zone from the **Time Zone** dropdown.
+
+This means one connection can drive several buttons showing different zones at
+once — for example local time on one key and a remote office on another. The
+dropdown lists every IANA zone plus UTC, and defaults to your computer's zone.
+You can also type a zone name if it is not in the list.
 
 ## Notes
 
